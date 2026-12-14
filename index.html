@@ -511,7 +511,7 @@
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     document.querySelectorAll('a[href*="t.me/Taro_quantum_deal_bot"]').forEach((link) => {
       link.addEventListener("click", () => {
-        window.gtag("event", "conversion", { send_to: TRADEBOT_ADS_CONVERSION });
+        window.gtag("event", "conversion", { send_to: TRADEBOT_ADS_CONVERSION, transport_type: "beacon" });
       });
     });
   </script>
