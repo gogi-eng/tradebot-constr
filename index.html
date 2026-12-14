@@ -502,6 +502,18 @@
         });
       });
     });
+
+    // Google Ads conversion hook.
+    // 1) Paste your Google tag (gtag.js) with AW-... into <head>.
+    // 2) Replace AW-XXXXXXXXXX/YYYYYYYYYYYY with your conversion label.
+    const TRADEBOT_ADS_CONVERSION = "AW-XXXXXXXXXX/YYYYYYYYYYYY";
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    document.querySelectorAll('a[href*="t.me/Taro_quantum_deal_bot"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        window.gtag("event", "conversion", { send_to: TRADEBOT_ADS_CONVERSION });
+      });
+    });
   </script>
 </body>
 </html>
