@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<!--
+  Tradebot-constr — single-file landing page.
+  Checkout: Telegram bot @Taro_quantum_deal_bot (USDT ERC-20).
+  Replace before publishing:
+  - screenshots/constructor.png, screenshots/backtest.png, screenshots/trade-journal.png
+  - footer contact placeholders (email + Telegram)
+-->
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tradebot-constr — Production-Ready Crypto Trading Bot Infrastructure</title>
+  <meta name="description" content="A full-stack Python + Next.js platform for building, backtesting and running crypto futures bots on Binance, Bybit and Weex." />
+  <meta name="theme-color" content="#07090d" />
+  <meta property="og:title" content="Production-Ready Crypto Trading Bot Infrastructure" />
+  <meta property="og:description" content="A full-stack Python + Next.js platform for building, backtesting and running crypto futures bots on Binance, Bybit and Weex." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#07090d",
+            panel: "#0b0f16",
+            line: "#1b2430",
+            accent: "#22c55e",
+          },
+          fontFamily: {
+            sans: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+            mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"],
+          },
+          boxShadow: {
+            glow: "0 0 70px -18px rgba(34, 197, 94, 0.45)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #07090d; }
+    ::selection { background: rgba(34, 197, 94, 0.3); color: #fff; }
+    .grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; }
+    details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-plus { transition: transform 180ms ease; }
+    .prose-tight p { margin: 0; }
+    .anchor-offset { scroll-margin-top: 90px; }
+  </style>
+</head>
+<body class="font-sans text-slate-200 antialiased">
+
+  <!-- Ambient background -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-56 left-1/2 h-[46rem] w-[46rem] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"></div>
+    <div class="absolute bottom-[-12rem] right-[-10rem] h-[34rem] w-[34rem] rounded-full bg-blue-500/10 blur-3xl"></div>
+    <div class="absolute inset-0 grid-overlay opacity-70"></div>
+  </div>
+
+  <!-- Nav -->
+  <header class="sticky top-0 z-50 border-b border-white/5 bg-ink/75 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
+      <a href="#top" class="group flex items-center gap-3">
+        <span class="grid h-9 w-9 place-items-center rounded-xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300 shadow-glow">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+            <path d="M9.5 12.5l1.8 1.8 3.4-3.6" />
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-[13px] font-semibold tracking-[0.18em] text-white">TRADEBOT-CONSTR</span>
+          <span class="block text-[10px] font-medium tracking-[0.28em] text-slate-500">BOT INFRASTRUCTURE</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="#included" class="hidden text-sm font-medium text-slate-400 transition hover:text-white sm:block">What's included</a>
+        <a href="#faq" class="hidden text-sm font-medium text-slate-400 transition hover:text-white sm:block">FAQ</a>
+        <a href="https://t.me/Taro_quantum_deal_bot?start=buy" class="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-emerald-950 shadow-glow transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+          Get the Bot
+          <svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H4a1 1 0 110-2h10.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="anchor-offset relative mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
+      <div class="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+        <div>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Python · FastAPI · Next.js · CCXT
+          </div>
+
+          <h1 class="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.6rem]">
+            Production-Ready <span class="bg-gradient-to-r from-emerald-300 via-emerald-400 to-emerald-500 bg-clip-text text-transparent">Crypto Trading Bot</span> Infrastructure
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
+            A full-stack Python + Next.js platform for building, backtesting and running crypto futures bots on Binance, Bybit and Weex. No-code strategy constructor, paper and testnet execution, and an honest performance leaderboard.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="https://t.me/Taro_quantum_deal_bot?start=buy" class="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-base font-semibold text-emerald-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+              Get the Bot →
+            </a>
+            <a href="#features" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-6 py-3.5 text-base font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30">
+              Explore features
+            </a>
+          </div>
+
+          <p class="mt-5 text-xs text-slate-500">
+            2,500 USDT · Full source code · Single-user license
+          </p>
+        </div>
+
+        <!-- Decorative control panel (not a screenshot) -->
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-[2rem] bg-emerald-500/10 blur-2xl" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-panel/90 shadow-2xl shadow-black/50">
+            <div class="flex items-center justify-between border-b border-white/5 px-4 py-3">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-red-400/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-300/70"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70"></span>
+              </div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">platform / status</span>
+            </div>
+            <div class="space-y-3 p-4 font-mono text-[12px] leading-6 sm:text-[13px]">
+              <p class="text-slate-500"><span class="text-emerald-400">$</span> cp .env.example .env</p>
+              <p class="text-slate-300">› Backend <span class="float-right text-emerald-300">FastAPI · ready</span></p>
+              <p class="text-slate-300">› Frontend <span class="float-right text-emerald-300">Next.js · ready</span></p>
+              <p class="text-slate-300">› Exchanges <span class="float-right text-emerald-300">Binance / Bybit / Weex</span></p>
+              <p class="text-slate-300">› Execution <span class="float-right text-emerald-300">paper / testnet</span></p>
+              <div class="mt-4 grid grid-cols-3 gap-2 text-center text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                <div class="rounded-lg border border-white/5 bg-white/[0.03] px-2 py-2">
+                  <div class="text-emerald-300">58</div>
+                  <div class="mt-1">Blocks</div>
+                </div>
+                <div class="rounded-lg border border-white/5 bg-white/[0.03] px-2 py-2">
+                  <div class="text-emerald-300">Journal</div>
+                  <div class="mt-1">Trades</div>
+                </div>
+                <div class="rounded-lg border border-white/5 bg-white/[0.03] px-2 py-2">
+                  <div class="text-emerald-300">CSV</div>
+                  <div class="mt-1">Analytics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section aria-label="Trust" class="border-y border-white/5 bg-white/[0.02]">
+      <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 py-5 text-sm text-slate-400 sm:flex-row sm:items-center sm:px-6">
+        <p class="flex items-center gap-2">
+          <span aria-hidden="true">🛡️</span>
+          Built by an industrial safety engineer with 20+ years in critical-infrastructure risk management.
+        </p>
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">Defense-in-depth, applied to trading.</span>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="anchor-offset mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400">Core features</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">Everything needed to run it safely</h2>
+        <p class="mt-4 text-base leading-7 text-slate-400">
+          A small, readable codebase with clear separation between signals, execution and risk.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        <article class="group rounded-2xl border border-white/10 bg-panel/70 p-6 transition hover:border-emerald-400/30 hover:bg-panel">
+          <div class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-xl" aria-hidden="true">🧩</div>
+          <h3 class="mt-5 text-lg font-semibold text-white">No-Code Strategy Constructor</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-400">
+            Combine 58 filter blocks with ALL / ANY / N-of logic. Set direction, risk and exit rules without writing code.
+          </p>
+        </article>
+
+        <article class="group rounded-2xl border border-white/10 bg-panel/70 p-6 transition hover:border-emerald-400/30 hover:bg-panel">
+          <div class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-xl" aria-hidden="true">📊</div>
+          <h3 class="mt-5 text-lg font-semibold text-white">Backtest With Real Costs</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-400">
+            Run strategies on historical candles with trading fees, take-profit/stop-loss and a full trade log. See win rate, drawdown and equity.
+          </p>
+        </article>
+
+        <article class="group rounded-2xl border border-white/10 bg-panel/70 p-6 transition hover:border-emerald-400/30 hover:bg-panel">
+          <div class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-xl" aria-hidden="true">🤖</div>
+          <h3 class="mt-5 text-lg font-semibold text-white">Paper &amp; Testnet Execution</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-400">
+            Background workers open and close virtual or testnet positions via CCXT, record every trade and keep a live journal. Mainnet stays behind an explicit risk gate.
+          </p>
+        </article>
+
+        <article class="group rounded-2xl border border-white/10 bg-panel/70 p-6 transition hover:border-emerald-400/30 hover:bg-panel">
+          <div class="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-xl" aria-hidden="true">🏆</div>
+          <h3 class="mt-5 text-lg font-semibold text-white">Leaderboard &amp; Analytics</h3>
+          <p class="mt-2 text-sm leading-6 text-slate-400">
+            Compare strategies, inspect parameters and review 6-month robustness results. Export metrics and audit every trade.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="anchor-offset border-y border-white/5 bg-white/[0.015]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400">Interface</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">A look inside</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-slate-500">
+            Real screenshots will be placed here. Replace the files in <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[12px] text-slate-300">screenshots/</code>.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-3">
+          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-panel/70">
+            <div class="relative aspect-[16/10] bg-white/[0.03]">
+              <div class="absolute inset-0 grid place-items-center p-6 text-center font-mono text-[11px] leading-5 text-slate-600">
+                screenshots/constructor.png
+              </div>
+              <img src="screenshots/constructor.png" alt="Strategy constructor — combine filters and run a backtest" class="relative h-full w-full object-cover" loading="lazy" onerror="this.classList.add('hidden')" />
+            </div>
+            <figcaption class="border-t border-white/5 px-4 py-3 text-xs leading-5 text-slate-400">
+              1. Strategy constructor — combine filters and run a backtest
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-panel/70">
+            <div class="relative aspect-[16/10] bg-white/[0.03]">
+              <div class="absolute inset-0 grid place-items-center p-6 text-center font-mono text-[11px] leading-5 text-slate-600">
+                screenshots/backtest.png
+              </div>
+              <img src="screenshots/backtest.png" alt="Backtest results — win rate, drawdown and trade log" class="relative h-full w-full object-cover" loading="lazy" onerror="this.classList.add('hidden')" />
+            </div>
+            <figcaption class="border-t border-white/5 px-4 py-3 text-xs leading-5 text-slate-400">
+              2. Backtest results — win rate, drawdown and trade log
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-panel/70">
+            <div class="relative aspect-[16/10] bg-white/[0.03]">
+              <div class="absolute inset-0 grid place-items-center p-6 text-center font-mono text-[11px] leading-5 text-slate-600">
+                screenshots/trade-journal.png
+              </div>
+              <img src="screenshots/trade-journal.png" alt="My bots — parameters, status and trade journal" class="relative h-full w-full object-cover" loading="lazy" onerror="this.classList.add('hidden')" />
+            </div>
+            <figcaption class="border-t border-white/5 px-4 py-3 text-xs leading-5 text-slate-400">
+              3. My bots — parameters, status and trade journal
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's included -->
+    <section id="included" class="anchor-offset mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
+      <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400">Deliverables</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">What's included</h2>
+          <p class="mt-4 text-base leading-7 text-slate-400">
+            The complete working setup — source, config, safety defaults and documentation. No hidden dependencies.
+          </p>
+          <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Full source code included
+          </div>
+        </div>
+
+        <ul class="space-y-3 text-sm leading-6 text-slate-300">
+          <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-panel/60 px-4 py-3.5">
+            <span class="text-emerald-400" aria-hidden="true">✅</span>
+            <span>Full source code (FastAPI backend + Next.js frontend)</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-panel/60 px-4 py-3.5">
+            <span class="text-emerald-400" aria-hidden="true">✅</span>
+            <span><code class="font-mono text-[13px] text-slate-200">.env.example</code> templates for backend and frontend</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-panel/60 px-4 py-3.5">
+            <span class="text-emerald-400" aria-hidden="true">✅</span>
+            <span><code class="font-mono text-[13px] text-slate-200">.gitignore</code> pre-configured for secret safety</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-panel/60 px-4 py-3.5">
+            <span class="text-emerald-400" aria-hidden="true">✅</span>
+            <span>Deployment scripts + systemd/nginx configs</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-panel/60 px-4 py-3.5">
+            <span class="text-emerald-400" aria-hidden="true">✅</span>
+            <span>English + Russian interface (docs in Russian)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="anchor-offset border-y border-white/5 bg-white/[0.015]">
+      <div class="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
+        <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400">License</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">One-time payment</h2>
+            <p class="mt-4 text-base leading-7 text-slate-400">
+              Single-user license for personal or commercial use. Resale of source code prohibited. Includes 14 days setup support.
+            </p>
+
+            <div class="mt-6 grid gap-2 text-sm text-slate-400">
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Source code + config templates</div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Deployment and metrics scripts</div>
+              <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 14 days setup support</div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="absolute -inset-3 rounded-[2rem] bg-emerald-500/10 blur-2xl" aria-hidden="true"></div>
+            <div class="relative rounded-2xl border border-emerald-400/20 bg-panel/90 p-6 shadow-2xl shadow-black/40 sm:p-8">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">Tradebot-constr</p>
+                  <p class="mt-2 text-lg font-semibold text-white">Full infrastructure package</p>
+                </div>
+                <span class="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-300">Source</span>
+              </div>
+
+              <div class="mt-5 flex items-end gap-2">
+                <span class="text-4xl font-semibold tracking-[-0.03em] text-white">2,500</span>
+                <span class="pb-1 text-sm font-medium text-slate-400">USDT</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-500">Ethereum (ERC-20) · one-time payment</p>
+
+              <div class="my-6 h-px bg-white/5"></div>
+
+              <ul class="space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2"><span class="mt-0.5 text-emerald-400">✓</span> Full-stack Python + Next.js source</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5 text-emerald-400">✓</span> No-code strategy constructor</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5 text-emerald-400">✓</span> Backtest with fees + trade log</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5 text-emerald-400">✓</span> Paper &amp; testnet execution + journal</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5 text-emerald-400">✓</span> English + Russian interface</li>
+              </ul>
+
+              <a href="https://t.me/Taro_quantum_deal_bot?start=buy" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-4 text-base font-semibold text-emerald-950 shadow-glow transition hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+                BUY WITH USDT →
+              </a>
+              <p class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
+                <svg viewBox="0 0 20 20" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1a4 4 0 00-4 4v2H5a1 1 0 00-1 1v9a1 1 0 001 1h10a1 1 0 001-1V8a1 1 0 00-1-1h-1V5a4 4 0 00-4-4zm2 6V5a2 2 0 10-4 0v2h4z" clip-rule="evenodd"/></svg>
+                Payment in USDT (ERC-20) · Delivery via Telegram
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="anchor-offset mx-auto max-w-4xl px-5 py-16 sm:px-6 sm:py-24">
+      <div class="text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400">FAQ</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">Straight answers</h2>
+      </div>
+
+      <div class="mt-10 divide-y divide-white/5 overflow-hidden rounded-2xl border border-white/10 bg-panel/60">
+        <details class="group">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/[0.03] sm:text-base">
+            <span>Q: Does this bot guarantee profits?</span>
+            <span class="faq-plus grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-slate-400" aria-hidden="true">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm leading-7 text-slate-400">
+            <p>A: No. This is software INFRASTRUCTURE, not a money machine. You supply/calibrate the strategy. Past results ≠ future returns.</p>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/[0.03] sm:text-base">
+            <span>Q: Do I need to know Python?</span>
+            <span class="faq-plus grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-slate-400" aria-hidden="true">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm leading-7 text-slate-400">
+            <p>A: Basic Python/Node helps for deployment and customization, but strategies are built in the web UI. You edit <code>.env</code> and start the services.</p>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/[0.03] sm:text-base">
+            <span>Q: Which exchange?</span>
+            <span class="faq-plus grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-slate-400" aria-hidden="true">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm leading-7 text-slate-400">
+            <p>A: Binance, Bybit and Weex perpetual futures (via CCXT). Easy to extend to others.</p>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/[0.03] sm:text-base">
+            <span>Q: Is my money/API safe?</span>
+            <span class="faq-plus grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-slate-400" aria-hidden="true">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm leading-7 text-slate-400">
+            <p>A: The code never requests withdrawal permissions. Use exchange API keys with Trade+Read only. Always test on Testnet first.</p>
+          </div>
+        </details>
+
+        <details class="group">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left text-sm font-semibold text-slate-200 transition hover:bg-white/[0.03] sm:text-base">
+            <span>Q: Can I resell the code?</span>
+            <span class="faq-plus grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-slate-400" aria-hidden="true">+</span>
+          </summary>
+          <div class="px-5 pb-5 text-sm leading-7 text-slate-400">
+            <p>A: No. You buy a usage license, not the IP. Resale is prohibited.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Risk disclaimer -->
+    <section id="risk" class="anchor-offset border-y border-red-500/20 bg-red-500/[0.045]">
+      <div class="mx-auto max-w-5xl px-5 py-14 sm:px-6 sm:py-20">
+        <div class="rounded-2xl border border-red-500/30 bg-[#160b0d]/80 p-6 sm:p-9">
+          <div class="flex items-start gap-4">
+            <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-red-500/30 bg-red-500/10 text-2xl font-bold text-red-300" aria-hidden="true">!</div>
+            <div>
+              <h2 class="text-2xl font-semibold tracking-[-0.01em] text-red-200 sm:text-3xl">⚠️ RISK WARNING</h2>
+              <p class="mt-4 max-w-3xl text-sm leading-7 text-red-100/80 sm:text-base sm:leading-8">
+                Trading cryptocurrency perpetual futures with leverage involves substantial risk of loss and is not suitable for every investor. This product is provided "as is" for educational and development purposes. The author makes no guarantee of profits and accepts no liability for trading losses. Always test on a demo/testnet account before using real funds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 bg-ink">
+    <div class="mx-auto max-w-6xl px-5 py-10 sm:px-6">
+      <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="grid h-8 w-8 place-items-center rounded-lg border border-emerald-400/25 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
+                <path d="M9.5 12.5l1.8 1.8 3.4-3.6" />
+              </svg>
+            </span>
+            <span class="text-sm font-semibold tracking-wide text-white">Tradebot-constr</span>
+          </div>
+          <p class="mt-3 max-w-sm text-xs leading-5 text-slate-500">
+            Full-stack crypto trading bot platform for Binance, Bybit and Weex. Source code, not signals.
+          </p>
+        </div>
+
+        <div class="grid gap-6 text-sm sm:grid-cols-2 sm:gap-10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Contact</p>
+            <!-- Replace with your real contact details -->
+            <a href="mailto:you@example.com" class="mt-2 block text-slate-300 transition hover:text-emerald-300">you@example.com</a>
+            <a href="https://t.me/your_handle" class="mt-1 block text-slate-300 transition hover:text-emerald-300">Telegram: @your_handle</a>
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">License</p>
+            <p class="mt-2 max-w-[15rem] text-xs leading-5 text-slate-500">
+              Single-user license for personal or commercial use. Resale of source code prohibited.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col gap-2 border-t border-white/5 pt-5 text-[11px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 Tradebot-constr. All rights reserved.</p>
+        <p>Provided “as is”. No guarantee of profits. Trading involves risk.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Accordion: only one FAQ item open at a time.
+    document.querySelectorAll("details").forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) return;
+        document.querySelectorAll("details").forEach((other) => {
+          if (other !== item) other.open = false;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
