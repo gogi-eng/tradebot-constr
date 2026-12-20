@@ -2,6 +2,10 @@
 
 Reusable ad copy for paid + organic promotion. English + Russian.
 
+**Proof asset:** `screenshots/live-trades.png` — real closed-orders table from the
+live platform (realized P&L across USDT perpetual pairs). Use it in ads, posts
+and the landing page as social proof.
+
 ---
 
 ## Google Search Ads (English)
@@ -16,6 +20,7 @@ Reusable ad copy for paid + organic promotion. English + Russian.
 **Descriptions (max 90 chars each):**
 - Full-stack Python + Next.js. No-code constructor, backtesting, paper & live execution.
 - Production-ready infrastructure for Binance, Bybit and Weex. 7-day trial included.
+- Real closed trades with realized P&L — see the live trading history on the site.
 
 **Final URL:** https://gogi-eng.github.io/tradebot-constr/
 

@@ -3,7 +3,7 @@
   Tradebot-constr — single-file landing page.
   Checkout: Telegram bot @Taro_quantum_deal_bot (USDT ERC-20).
   Replace before publishing:
-  - screenshots/constructor.png, screenshots/backtest.png, screenshots/trade-journal.png
+  - screenshots/constructor.png, screenshots/backtest.png, screenshots/trade-journal.png, screenshots/live-trades.png
   - footer contact placeholders (email + Telegram)
 -->
 <html lang="en" class="scroll-smooth">
@@ -239,7 +239,7 @@
             <h2 class="mt-3 text-3xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">A look inside</h2>
           </div>
           <p class="max-w-sm text-sm leading-6 text-slate-500">
-            Real screenshots will be placed here. Replace the files in <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[12px] text-slate-300">screenshots/</code>.
+            Real interface screenshots from the live platform and its trading history.
           </p>
         </div>
 
@@ -277,6 +277,18 @@
             </div>
             <figcaption class="border-t border-white/5 px-4 py-3 text-xs leading-5 text-slate-400">
               3. My bots — parameters, status and trade journal
+            </figcaption>
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-white/10 bg-panel/70">
+            <div class="relative aspect-[16/10] bg-white/[0.03]">
+              <div class="absolute inset-0 grid place-items-center p-6 text-center font-mono text-[11px] leading-5 text-slate-600">
+                screenshots/live-trades.png
+              </div>
+              <img src="screenshots/live-trades.png" alt="Live closed trades — realized P&L across USDT perpetual pairs" class="relative h-full w-full object-cover" loading="lazy" onerror="this.classList.add('hidden')" />
+            </div>
+            <figcaption class="border-t border-white/5 px-4 py-3 text-xs leading-5 text-slate-400">
+              4. Live closed trades — realized P&L across USDT pairs
             </figcaption>
           </figure>
         </div>
