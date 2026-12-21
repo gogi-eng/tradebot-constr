@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gogi-eng.github.io/tradebot-constr/sitemap.xml
