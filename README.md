@@ -3,6 +3,11 @@
 Production-ready crypto trading bot infrastructure — full-stack Python + Next.js
 platform for building, backtesting and running futures bots on Binance, Bybit and Weex.
 
+**Try it live (free, no signup):** https://62.144.33.85/ — strategy constructor +
+public leaderboard with honest out-of-sample results.
+
+**Product source repo:** [gogi-eng/Site-tradebot](https://github.com/gogi-eng/Site-tradebot)
+
 ## Pricing
 
 | Tier | Price | What you get |
